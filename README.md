@@ -13,7 +13,7 @@ JMComic3 Android 本地修改版。跳过启动等待，底栏可以自己调。
 [![Chinese](https://img.shields.io/badge/lang-zh--CN-3b82f6?style=flat-square)](#功能)
 [![License](https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square)](LICENSE)
 
-[简介](#简介) · [功能](#功能) · [安装](#安装) · [使用](#使用) · [设置](#设置) · [原版](#原版) · [开源协议](#开源协议) · [免责声明](#免责声明) · [常见问题](#常见问题)
+[简介](#简介) · [功能](#功能) · [安装](#安装) · [使用](#使用) · [设置](#设置) · [原版](#原版) · [源码](#源码) · [开源协议](#开源协议) · [免责声明](#免责声明) · [常见问题](#常见问题)
 
 </div>
 
@@ -72,9 +72,18 @@ JMComic3 的本地修改版。在保留原版阅读功能的前提下，去掉�
 - 原版 SHA-256：`693174a65c74a1d0b717281f0099653ac48068eb507fb3b217378956b019a5bb`
 - 原版及其全部内容版权归原权利人所有；本仓库与官方 / 原作者无隶属关系。
 
+## 源码
+
+本仓库提供修改层源码和完整构建源包：
+
+- 修改层源码（原生底栏 Java、构建脚本、说明）：[source/](source)
+- 完整构建源包（含修改后的 smali、Web 资源、预构建 dex 和原始 source map 解包源码）：[JMComic3_2.1.12_Mod-Edition-source.zip](https://github.com/lilaixuan/JMComic3-Mod-Edition/releases/download/2.1.12/JMComic3_2.1.12_Mod-Edition-source.zip)
+- 构建方法：[source/README.md](source/README.md)
+- 源码包中的原版 JMComic3 代码、smali、Web 资源和图标版权归原权利人所有；本仓库不主张对原版内容的权利。完整免责声明见 [DISCLAIMER.md](DISCLAIMER.md)。
+
 ## 开源协议
 
-本仓库的 **README、修改说明等文档内容** 采用 [MIT License](LICENSE)；该许可不覆盖原版 JMComic3、原版安装包、图标、漫画内容或任何第三方组件。
+本仓库的 **README、修改说明，以及 `source/` 下由作者编写的原生源码、脚本和构建说明** 采用 [MIT License](LICENSE)；该许可不覆盖原版 JMComic3、修改后的 smali、Web 资源、原版安装包、图标、漫画内容或任何第三方组件。
 
 本修改版包含的主要开源组件：
 
