@@ -2,7 +2,7 @@
 
 最后更新：2026-12-26
 
-JMComic3 修改版包含下列开源软件。各组件仍受其各自许可证约束；本仓库的 MIT 许可（见 [LICENSE](LICENSE)）仅覆盖本仓库作者编写的文档与修改说明，不覆盖原版 JMComic3 或下列第三方组件。
+JMComic3 修改版及其源码/构建材料包含下列开源软件。各组件仍受其各自许可证约束；本仓库的 MIT 许可（见 [LICENSE](LICENSE)）仅覆盖本仓库作者编写的文档、源码、脚本与修改说明，不覆盖原版 JMComic3、原版反编译内容或下列第三方组件。
 
 - 前端 npm 依赖：72 个包（MIT 62 个，BSD-3-Clause 6 个，ISC 1 个，Apache-2.0 1 个，双许可 2 个）
 - 原生组件：AndroidX、Capacitor、Cordova、Cordova 插件、AndroidLiquidGlass
