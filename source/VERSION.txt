@@ -1,0 +1,8 @@
+JMComic3 修改版 2.1.12 (versionCode 20113)
+Package: com.a7m3p9xv.t6qk2z8.app
+Original APK: JMComic3_2.1.12_Original.apk
+Original SHA-256: 693174a65c74a1d0b717281f0099653ac48068eb507fb3b217378956b019a5bb
+Modified APK: JMComic3_2.1.12_Mod-Edition.apk
+Modified SHA-256: 28af84b7d4024bd69279511c5af53024063b2c88c86b193b74102663dc722178
+Source package: JMComic3_2.1.12_Mod-Edition-source.zip
+Version: 2.1.12 / 20113
