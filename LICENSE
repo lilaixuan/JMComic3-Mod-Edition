@@ -22,10 +22,10 @@ SOFTWARE.
 
 ---
 
-Scope note: This MIT license applies only to the documentation, build notes,
-and original source code authored in this repository (including the native Java
-code under source/native and the build scripts). It does not apply to the
-original JMComic3 application, the decompiled app code and web assets included
-in the source archive, the APK contents, its icons, comics, images, or any
-third-party components. Those remain subject to their respective owners' rights
-and licenses.
+Scope note: This MIT license applies to the documentation and original source
+code authored in this repository (including the native Java code under
+source/native and the author-created portions of the source archive). It does
+not apply to the original JMComic3 application, the decompiled app code and web
+assets included in the source archive, the APK contents, its icons, comics,
+images, or any third-party components. Those remain subject to their respective
+owners' rights and licenses.
