@@ -74,16 +74,16 @@ JMComic3 的本地修改版。在保留原版阅读功能的前提下，去掉�
 
 ## 源码
 
-本仓库提供修改层源码和完整构建源包：
+源码已开源：
 
-- 修改层源码（原生底栏 Java、构建脚本、说明）：[source/](source)
-- 完整构建源包（含修改后的 smali、Web 资源、预构建 dex 和原始 source map 解包源码）：[JMComic3_2.1.12_Mod-Edition-source.zip](https://github.com/lilaixuan/JMComic3-Mod-Edition/releases/download/2.1.12/JMComic3_2.1.12_Mod-Edition-source.zip)
-- 构建方法：[source/README.md](source/README.md)
-- 源码包中的原版 JMComic3 代码、smali、Web 资源和图标版权归原权利人所有；本仓库不主张对原版内容的权利。完整免责声明见 [DISCLAIMER.md](DISCLAIMER.md)。
+- 修改层源码：[source/](source)
+- 完整源码包：[JMComic3_2.1.12_Mod-Edition-source.zip](https://github.com/lilaixuan/JMComic3-Mod-Edition/releases/download/2.1.12/JMComic3_2.1.12_Mod-Edition-source.zip)
+
+作者编写的修改源码以 MIT 许可开源；原版 JMComic3、反编译内容和第三方组件不适用 MIT，详见 [LICENSE](LICENSE)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [DISCLAIMER.md](DISCLAIMER.md)。
 
 ## 开源协议
 
-本仓库的 **README、修改说明，以及 `source/` 下由作者编写的原生源码、脚本和构建说明** 采用 [MIT License](LICENSE)；该许可不覆盖原版 JMComic3、修改后的 smali、Web 资源、原版安装包、图标、漫画内容或任何第三方组件。
+本仓库的 **README、修改说明，以及作者编写的修改源码（`source/` 和源码包中的原创部分）** 已按 [MIT License](LICENSE) 开源；该许可不覆盖原版 JMComic3、反编译内容、Web 资源、原版安装包、图标、漫画内容或任何第三方组件。
 
 本修改版包含的主要开源组件：
 
