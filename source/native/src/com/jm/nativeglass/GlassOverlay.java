@@ -60,7 +60,7 @@ public final class GlassOverlay {
             + "window.__jmGlass.settings=function(){try{var bridge=window.JMGlassBridge;if(!bridge||!bridge.openTabSettings)return;var existing=document.querySelector('li[data-jm-native-setting=yes]');var anchor=null;if(!existing){var uls=document.querySelectorAll('ul.pt-1.text-base');for(var i=0;i<uls.length&&!anchor;i++){var rows=uls[i].querySelectorAll('li.bg-white');for(var j=0;j<rows.length;j++){if(rows[j].getAttribute('data-jm-native-setting')==='yes')continue;if(rows[j].querySelector('div.text-og button')){anchor=rows[j];break;}}}if(!anchor)return;}var lang=(localStorage.getItem('lang')||'').toLowerCase();var langCode=localStorage.getItem('langCode')||'';var langMode=(lang==='en'||(document.documentElement.lang||'').toLowerCase().indexOf('en')===0)?2:((langCode==='0'||lang==='tw'||lang==='zh-tw')?0:1);var title=langMode===1?'底部栏显示项':(langMode===2?'Bottom bar items':'底部欄顯示項');var choose=langMode===1?'选择':(langMode===2?'Choose':'選擇');if(existing){var span=existing.querySelector('span');var btn=existing.querySelector('button');if(span)span.textContent=title;if(btn)btn.textContent=choose;return;}var row=document.createElement('li');row.className='bg-white flex justify-between items-center px-4 py-2 my-1 dark:bg-nbk';row.setAttribute('data-jm-native-setting','yes');var label=document.createElement('span');label.className='text-bbk dark:text-tgy';label.textContent=title;var button=document.createElement('button');button.className='text-og';button.textContent=choose;button.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();try{bridge.openTabSettings(langMode);}catch(e){}});row.appendChild(label);row.appendChild(button);anchor.parentNode.insertBefore(row,anchor.nextSibling);}catch(e){}};"
             + "window.__jmGlass.pushState=function(){try{var s=window.__jmGlass.state();if(s===window.__jmGlass._lastState)return;window.__jmGlass._lastState=s;if(window.JMGlassBridge&&window.JMGlassBridge.onTabState)window.JMGlassBridge.onTabState(s);}catch(e){}};"
             + "window.__jmGlass.sync=function(){try{window.__jmGlass.observe();window.__jmGlass.hide();window.__jmGlass.settings();window.__jmGlass.pushState();}catch(e){}};"
-            + "if(!window.__jmGlassEvents){window.__jmGlassEvents=true;var pending=0;var schedule=function(){if(pending)return;pending=setTimeout(function(){pending=0;try{window.__jmGlass.observe();window.__jmGlass.hide();window.__jmGlass.settings();window.__jmGlass.pushState();}catch(e){}},120);};var barObs=null,barEl=null;window.__jmGlass.observe=function(){try{var b=find();if(b===barEl)return;if(barObs){barObs.disconnect();barObs=null;}barEl=b;if(b&&window.MutationObserver){barObs=new MutationObserver(schedule);barObs.observe(b,{attributes:true,attributeFilter:['class'],childList:true,subtree:true,characterData:true});}}catch(e){}};if(window.MutationObserver){try{var themeObs=new MutationObserver(schedule);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});}catch(e){}}try{var p=history.pushState,r=history.replaceState;var wrap=function(fn){return function(){var ret=fn.apply(this,arguments);setTimeout(schedule,80);return ret;};};history.pushState=wrap(p);history.replaceState=wrap(r);}catch(e){}window.addEventListener('popstate',schedule);window.addEventListener('hashchange',schedule);window.__jmGlass.observe();if(!find()&&window.MutationObserver){try{var bootObs=new MutationObserver(function(){if(find()){bootObs.disconnect();schedule();}});bootObs.observe(document.body,{childList:true,subtree:true});}catch(e){}}window.__jmGlass.hide();window.__jmGlass.settings();window.__jmGlass.pushState();}"
+            + "if(!window.__jmGlassEvents){window.__jmGlassEvents=true;var pending=0;var schedule=function(){if(pending)return;pending=setTimeout(function(){pending=0;try{window.__jmGlass.observe();window.__jmGlass.hide();window.__jmGlass.settings();window.__jmGlass.pushState();}catch(e){}},120);};var barObs=null,barEl=null;window.__jmGlass.observe=function(){try{var b=find();if(b===barEl)return;if(barObs){barObs.disconnect();barObs=null;}barEl=b;if(b&&window.MutationObserver){barObs=new MutationObserver(schedule);barObs.observe(b,{attributes:true,attributeFilter:['class'],childList:true,subtree:true,characterData:true});}}catch(e){}};if(window.MutationObserver){try{var themeObs=new MutationObserver(schedule);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});}catch(e){}}try{var p=history.pushState,r=history.replaceState;var wrap=function(fn){return function(){var ret=fn.apply(this,arguments);setTimeout(function(){try{window.__jmGlass.hide();window.__jmGlass.pushState();}catch(e){}schedule();},0);return ret;};};history.pushState=wrap(p);history.replaceState=wrap(r);}catch(e){}var onRoute=function(){try{window.__jmGlass.pushState();}catch(e){}schedule();};window.addEventListener('popstate',onRoute);window.addEventListener('hashchange',onRoute);window.__jmGlass.observe();if(!find()&&window.MutationObserver){try{var bootObs=new MutationObserver(function(){if(find()){bootObs.disconnect();schedule();}});bootObs.observe(document.body,{childList:true,subtree:true});}catch(e){}}window.__jmGlass.hide();window.__jmGlass.settings();window.__jmGlass.pushState();}"
 + "if(!document.getElementById(\"jm-native-hide\")){var hs=document.createElement(\"style\");hs.id=\"jm-native-hide\";hs.textContent=\"div.fixed.bottom-0.z-30,div.fixed.bottom-0:has(>div.bg-bbk),div.fixed.bottom-0.left-0.right-0.w-full.z-30{display:none!important;}\";document.head.appendChild(hs);}"
             + "if(!window.__jmGlassScroll){window.__jmGlassScroll=true;var lastD=0;var dirty=function(){var t=Date.now();if(t-lastD<50)return;lastD=t;try{if(window.JMGlassBridge&&window.JMGlassBridge.onBackdropDirty)window.JMGlassBridge.onBackdropDirty();}catch(e){}};window.addEventListener(\"scroll\",dirty,true);document.addEventListener(\"scroll\",dirty,true);document.addEventListener(\"touchmove\",dirty,{passive:true,capture:true});document.addEventListener(\"wheel\",dirty,{passive:true,capture:true});}"
             + "}"
@@ -116,7 +116,7 @@ public final class GlassOverlay {
     }
 
     private void tryEnableRealtime() {
-        if (Build.VERSION.SDK_INT < 33 || realtime || webView == null || barView == null) return;
+        if (Build.VERSION.SDK_INT < 33 || realtime || routeHidden || webView == null || barView == null) return;
         try {
             Rect cap = barView.getCapsuleRectOnScreen();
             int ww = webView.getWidth();
@@ -276,17 +276,29 @@ public final class GlassOverlay {
                     } catch (Throwable ignored) {}
                 }
                 realtime = false;
-                if (dialog != null) {
-                    try {
-                        if (dialog.isShowing()) dialog.dismiss();
-                    } catch (Throwable ignored) {}
-                    dialog = null;
+                // 保留 Dialog/底栏实例，只切换可见性，避免每次进出详情页重建 Dialog 和 Shader
+                if (barView != null) barView.setVisibility(View.GONE);
+                if (dialog != null && dialog.getWindow() != null) {
+                    dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
                 }
-                barView = null;
                 dismissRestoreChip();
             } else if (!destroyed) {
                 if (tabMask != 0) {
-                    if (dialog == null || !dialog.isShowing() || barView == null) showBar();
+                    if (dialog == null || !dialog.isShowing() || barView == null) {
+                        showBar();
+                    } else {
+                        if (dialog.getWindow() != null) {
+                            dialog.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                        }
+                        barView.setVisibility(View.VISIBLE);
+                        if (Build.VERSION.SDK_INT >= 33) {
+                            barView.post(new Runnable() {
+                                @Override public void run() {
+                                    tryEnableRealtime();
+                                }
+                            });
+                        }
+                    }
                     if ((tabMask & (1 << 5)) == 0) showRestoreChip();
                     else dismissRestoreChip();
                 } else {
@@ -660,7 +672,7 @@ public final class GlassOverlay {
     };
 
     private void captureOnce() {
-        if (realtime || barHidden) return;
+        if (realtime || barHidden || routeHidden) return;
         if (Build.VERSION.SDK_INT < 26 || captureInFlight || webView == null || barView == null
                 || dialog == null || !dialog.isShowing() || activity.isFinishing()
                 || (Build.VERSION.SDK_INT >= 17 && activity.isDestroyed()) || !webView.isShown()) return;
