@@ -51,7 +51,8 @@ public final class GlassOverlay {
             "(function(){try{"
             + "var cache=null;var find=function(){if(cache&&cache.el&&cache.el.isConnected)return cache.el;cache=null;var a=document.querySelectorAll(\"div.bg-bbk\");for(var i=0;i<a.length;i++){var e=a[i];if(!e.classList.contains(\"min-h-[6rem]\"))continue;var p=e.parentElement;if(p&&p.classList.contains(\"bottom-0\")){cache={el:e};return e;}}return null;};"
             + "if(!window.__jmGlass){window.__jmGlass={};"
-            + "window.__jmGlass.state=function(){var b=find();if(!b)return \"-2\";var idx=-1,ls=[];var ch=b.children;for(var i=0;i<ch.length;i++){var c=ch[i];if(c.tagName!==\"A\")continue;var l=\"\";for(var j=0;j<c.children.length;j++){if(c.children[j].tagName===\"SPAN\"){l=c.children[j].textContent||\"\";break;}}ls.push(l);if(c.classList.contains(\"text-og\"))idx=ls.length-1;}var dk=document.documentElement.classList.contains(\"dark\")?1:0;return idx+\"|\"+ls.join(\"|\")+\"|\"+dk;};"
+            + "window.__jmGlass.pageHidden=function(){try{var p=location.pathname||\"\";return p===\"/comic/detail\"||p.indexOf(\"/comic/detail/\")===0;}catch(e){return false;}};"
+            + "window.__jmGlass.state=function(){var h=window.__jmGlass.pageHidden()?1:0;var b=find();var dk=document.documentElement.classList.contains(\"dark\")?1:0;if(!b)return \"-2|||||||\"+dk+\"|\"+h;var idx=-1,ls=[];var ch=b.children;for(var i=0;i<ch.length;i++){var c=ch[i];if(c.tagName!==\"A\")continue;var l=\"\";for(var j=0;j<c.children.length;j++){if(c.children[j].tagName===\"SPAN\"){l=c.children[j].textContent||\"\";break;}}ls.push(l);if(c.classList.contains(\"text-og\"))idx=ls.length-1;}return idx+\"|\"+ls.join(\"|\")+\"|\"+dk+\"|\"+h;};"
             + "window.__jmGlass.select=function(i){var b=find();if(!b)return false;var k=0;for(var j=0;j<b.children.length;j++){var c=b.children[j];if(c.tagName!==\"A\")continue;if(k===i){c.click();return true;}k++;}return false;};"
             + "window.__jmGlass.hide=function(){var a=document.querySelectorAll(\"div.bg-bbk\");for(var i=0;i<a.length;i++){var e=a[i];if(!e.classList.contains(\"min-h-[6rem]\"))continue;var p=e.parentElement;if(p&&p.classList.contains(\"bottom-0\")){if(p.style.getPropertyValue(\"display\")!==\"none\"||p.style.getPropertyPriority(\"display\")!==\"important\"){p.style.setProperty(\"display\",\"none\",\"important\");}}}};"
             + "window.__jmGlass.hide();"
@@ -87,6 +88,7 @@ public final class GlassOverlay {
     private RuntimeShader realtimeShader;
     private RenderEffect realtimeEffect;
     private volatile boolean barHidden;
+    private boolean routeHidden;
     private int tabMask = 0x3F;
     private boolean webDarkTheme;
     private PopupWindow restoreChip;
@@ -242,19 +244,57 @@ public final class GlassOverlay {
                     }
                 }
                 realtime = false;
-                showRestoreChip();
+                if (!routeHidden) showRestoreChip();
             } else {
                 barHidden = false;
-                if (dialog == null || !dialog.isShowing()) {
-                    showBar();
-                } else if (barView != null) {
-                    barView.setTabMask(tabMask);
+                if (routeHidden) {
+                    dismissRestoreChip();
+                } else {
+                    if (dialog == null || !dialog.isShowing()) {
+                        showBar();
+                    } else if (barView != null) {
+                        barView.setTabMask(tabMask);
+                    }
+                    if ((tabMask & (1 << 5)) == 0) showRestoreChip();
+                    else dismissRestoreChip();
                 }
-                if ((tabMask & (1 << 5)) == 0) showRestoreChip();
-                else dismissRestoreChip();
             }
         } catch (Throwable t) {
             Log.e(TAG, "apply tab mask failed", t);
+        }
+    }
+
+    private void applyRouteVisibility(boolean hidden) {
+        if (routeHidden == hidden) return;
+        routeHidden = hidden;
+        try {
+            if (hidden) {
+                if (realtime && webView != null) {
+                    try {
+                        webView.setRenderEffect(null);
+                        webView.invalidate();
+                    } catch (Throwable ignored) {}
+                }
+                realtime = false;
+                if (dialog != null) {
+                    try {
+                        if (dialog.isShowing()) dialog.dismiss();
+                    } catch (Throwable ignored) {}
+                    dialog = null;
+                }
+                barView = null;
+                dismissRestoreChip();
+            } else if (!destroyed) {
+                if (tabMask != 0) {
+                    if (dialog == null || !dialog.isShowing() || barView == null) showBar();
+                    if ((tabMask & (1 << 5)) == 0) showRestoreChip();
+                    else dismissRestoreChip();
+                } else {
+                    showRestoreChip();
+                }
+            }
+        } catch (Throwable t) {
+            Log.e(TAG, "apply route visibility failed", t);
         }
     }
 
@@ -562,9 +602,12 @@ public final class GlassOverlay {
             if (value == null || value.isEmpty()) return;
             String[] parts = value.split("\\|", -1);
             if (parts.length >= 1 + 6) {
+                boolean hasLabels = !parts[1].isEmpty();
                 boolean changed = false;
-                for (int i = 0; i < 6; i++) {
-                    if (!parts[i + 1].equals(labels[i])) { changed = true; break; }
+                if (hasLabels) {
+                    for (int i = 0; i < 6; i++) {
+                        if (!parts[i + 1].equals(labels[i])) { changed = true; break; }
+                    }
                 }
                 if (changed) {
                     String[] newLabels = new String[6];
@@ -576,7 +619,10 @@ public final class GlassOverlay {
                     webDarkTheme = "1".equals(parts[7]);
                     if (barView != null) barView.setDarkTheme(webDarkTheme);
                 }
-                if (SystemClock.uptimeMillis() >= ignorePollUntil) {
+                if (parts.length >= 9) {
+                    applyRouteVisibility("1".equals(parts[8]));
+                }
+                if (!routeHidden && SystemClock.uptimeMillis() >= ignorePollUntil) {
                     int index;
                     try { index = Integer.parseInt(parts[0]); } catch (Throwable e) { index = -1; }
                     selected = index;
