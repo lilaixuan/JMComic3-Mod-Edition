@@ -146,7 +146,7 @@ A：服务端数据互通。本版只修改本地界面和前端逻辑，不改�
 - 包名：`com.a7m3p9xv.t6qk2z8.app`
 - 版本：2.1.12（versionCode 20113）
 - 修改版：`JMComic3_2.1.12_Mod-Edition.apk`
-  - SHA-256：`2d737a42613bddac14cc9f44fea577fc1ef17c1649e0a028707ff0b787ed56bf`
+  - SHA-256：`730ce29379da15d1339fdee20b16fdcaff1281efa3acd6e21cf9ddb49b69347d`
 - 原版：`JMComic3_2.1.12_Original.apk`
   - SHA-256：`693174a65c74a1d0b717281f0099653ac48068eb507fb3b217378956b019a5bb`
 - 修改方式：本地静态补丁（资源 + 前端逻辑），不修改服务端
